@@ -26,10 +26,9 @@ function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();
  ${link?`<a class="go" href="${encodeURI(link)}" target="_blank" rel="noopener">Play ${m.name}</a>`:""}
  ${ban(m.id,m.name)}
  ${m.five?`<img class="five" src="img/men/ajax5.jpg" alt="All five of Ajax" loading="lazy" width="800" height="1200">${ban("ajax5","All five of Ajax")}`:""}
- <h3>Who you are</h3><div class="girl"><div class="pic">${TAIL}</div><div><b>${m.girl.name}</b><p>${m.you}.</p><p>${m.girl.look}.</p><p>Comes with ${m.girl.pet}.</p></div></div>
+
  <h3>Tangled up with</h3>${ties(m)}${also(m)}
  <button class="copy">Copy the link to this page</button></div></div>`;
- const g=$(".girl .pic",dlg);pic("girls/"+m.id,src=>{g.innerHTML="";const im=new Image;im.src=src;im.alt=m.girl.name;g.append(im)});
  if(!dlg.open){home=scrollY;dlg.showModal()}dlg.scrollTop=0;document.title=m.name+" | What the Tide Keeps"}
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".close"))dlg.close();
  const c=e.target.closest(".copy");if(c){const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>c.textContent="Link copied",()=>prompt("Copy this link:",u))}});
