@@ -153,3 +153,9 @@ dialog::backdrop{background:#02101acc}
  .info{padding:3rem 2.2rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sink,.line,.bob{animation:none}.open,.port .glass{transition:none}}
+
+/* links back to The Velvet Pour, the home page for every series */
+.hero{position:relative}.barlink{position:absolute;z-index:6;top:12px;left:12px;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 11px;border-radius:99px;background:#3a0d28e0;color:#ffd88f!important;font-size:15px;font-weight:600;text-decoration:none;box-shadow:0 0 0 1.5px #c58f45}
+.barlink svg{position:static;width:22px;height:22px;fill:none;stroke:#ff6b9d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.barlink ellipse{stroke:#ffd88f}
+.tobar{display:inline-flex;align-items:center;gap:16px;max-width:100%;margin-top:26px;padding:16px 22px 0 16px;border-radius:16px;background:#3a0d28;color:#fbeef4!important;text-align:left;text-decoration:none;border-bottom:7px solid #c58f45;line-height:1.35}
+.tobar svg{flex:none;width:58px;height:auto;margin-bottom:-1px;overflow:visible;transition:transform .25s}.tobar:hover>svg{transform:rotate(-5deg) translateY(-4px)}.tobar span{padding-bottom:14px}.tobar b{display:block;color:#ffd88f;font-size:1.15em}
