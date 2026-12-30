@@ -19,5 +19,6 @@ window.BOT_LINKS = {
   ansel: "",
   rook: "",
   bram: "",
-  velour: ""
+  velour: "",
+  cormac: ""
 };
