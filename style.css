@@ -162,3 +162,17 @@ dialog::backdrop{background:#02101acc}
 
 /* keep pictures in a row level, whatever length the words under them are */
 .picks ul{align-items:start}.picks li button{align-items:start}
+
+/* painted pictures at the top and on the map */
+.hero{height:min(100svh,70rem);background:#062131}
+.hero .scene{position:absolute;inset:0;width:100%;height:calc(100% - 3.4rem);object-fit:cover;object-position:50% 35%}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:3.4rem;height:5rem;background:linear-gradient(transparent,#062131);pointer-events:none}
+.hero .wrap{padding-top:max(15.5svh,6.5rem);z-index:1}.hero nav{z-index:2}
+.hero h1{text-shadow:0 2px 24px #02222c,0 0 60px #02222c}.hero p{text-shadow:0 1px 6px #02161d,0 0 22px #02161d,0 0 34px #02161d}
+.hero>svg.bub{fill:none;stroke:#d8fff2;stroke-width:1;opacity:.6}
+.bub circle{animation:rise 13s linear infinite}.bub circle:nth-child(2){animation-duration:17s;animation-delay:-6s}.bub circle:nth-child(3){animation-duration:15s;animation-delay:-10s}.bub circle:nth-child(4){animation-duration:19s;animation-delay:-3s}.bub circle:nth-child(5){animation-duration:14s;animation-delay:-8s}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}12%{opacity:1}50%{transform:translate(9px,-230px)}90%{opacity:.8}100%{transform:translate(-4px,-450px);opacity:0}}
+.mapbox svg{max-width:38rem;box-shadow:0 14px 44px #02101a99}
+.pin .d{fill:#ff8e76;stroke:#fff6e6;stroke-width:2;filter:drop-shadow(0 0 5px #02101a)}.pin:hover .halo{opacity:1}
+@media(min-width:760px){.hero .wrap{padding-top:max(16.500svh,6.5rem)}.hero h1{font-size:min(8vw,12svh,6.3rem)}}
+@media(prefers-reduced-motion:reduce){.bub{display:none}}
