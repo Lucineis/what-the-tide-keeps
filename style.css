@@ -270,3 +270,5 @@ dialog{background:linear-gradient(color-mix(in srgb,var(--d) 86%,transparent),va
 .series{background:#04101d}.wrap>.eel{margin-inline:auto}
 @media(max-width:759px){.port:last-child:nth-child(odd) .say{margin-inline:-3.800rem}}
 @media(min-width:760px){.secret:last-child:nth-child(odd){grid-column:1/-1;width:min(100%,34rem);justify-self:center}.port .say{margin-inline:-.4rem}}
+/* tapping fast is just tapping: no double-tap zoom on phones (pinching still works) */
+html,a,button,summary,label,input,[role=button]{touch-action:manipulation}
