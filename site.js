@@ -1,4 +1,4 @@
-const $=(s,r=document)=>r.querySelector(s),by=id=>MEN.find(m=>m.id===id),face=m=>`img/faces/${m.id}.jpg`;
+const $=(s,r=document)=>r.querySelector(s),by=id=>MEN.find(m=>m.id===id),face=m=>`img/faces/${m.id}.jpg?v=2`;
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const TAIL='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 60c4-12-6-18 0-30M32 30C28 18 16 16 6 8c14-2 22 2 26 10 4-8 12-12 26-10-10 8-22 10-26 22z"/></svg>';
 // Girls and places: drop in a .jpg .png .webp or .jpeg with the right name and it shows up by itself.
