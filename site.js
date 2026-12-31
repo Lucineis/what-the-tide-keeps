@@ -2,12 +2,13 @@ const $=(s,r=document)=>r.querySelector(s),by=id=>MEN.find(m=>m.id===id),face=m=
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const TAIL='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 60c4-12-6-18 0-30M32 30C28 18 16 16 6 8c14-2 22 2 26 10 4-8 12-12 26-10-10 8-22 10-26 22z"/></svg>';
 // Girls and places: drop in a .jpg .png .webp or .jpeg with the right name and it shows up by itself.
+const say=m=>`<q class="say${m.thinks?" thinks":""}">${m.quote}</q>`;
 const found={};
 function pic(path,cb){if(path in found){found[path]&&cb(found[path]);return}
  const ext=["jpg","png","webp","jpeg"];let i=0;const t=new Image;t.onload=()=>{found[path]=t.src;cb(t.src)};t.onerror=()=>++i<ext.length?t.src=`img/${path}.${ext[i]}`:found[path]="";t.src=`img/${path}.${ext[0]}`}
 
 for(const z in ZONES){const s=document.createElement("section");s.className="wall";s.id=z;
- s.innerHTML=`<div class="wrap"><h2>${ZONES[z][0]}</h2><p class="lede">${ZONES[z][1]}</p><div class="ports">${MEN.filter(m=>m.zone===z).map(m=>`<a class="port" href="#${m.id}"><span class="glass"><img src="${face(m)}" alt="" loading="lazy" width="440" height="440"></span><b>${m.name}</b>${m.title}</a>`).join("")}</div></div>`;
+ s.innerHTML=`<div class="wrap"><h2>${ZONES[z][0]}</h2><p class="lede">${ZONES[z][1]}</p><div class="ports">${MEN.filter(m=>m.zone===z).map(m=>`<a class="port" href="#${m.id}"><span class="glass"><img src="${face(m)}" alt="" loading="lazy" width="440" height="440"></span><b>${m.name}</b><i>${m.title}</i>${say(m)}</a>`).join("")}</div></div>`;
  $("#men").append(s)}
 if(location.hash&&!by(location.hash.slice(1)))document.getElementById(location.hash.slice(1))?.scrollIntoView();
 
@@ -19,8 +20,9 @@ const ban=(id,n)=>`<img class="ban" src="img/banners/${id}.${calm?"jpg":"webp"}"
 function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();return}
  const link=(window.BOT_LINKS||{})[m.id];
  ["--d","--m","--h"].forEach((v,i)=>dlg.style.setProperty(v,m.c[i]));
+ dlg.style.setProperty("--me",`url(img/men/${m.id}.jpg)`);
  dlg.innerHTML=`<div class="bar"><button class="close">Close</button></div><div class="prof"><div class="pic"><img src="img/men/${m.id}.jpg" alt="${m.name}, ${m.title}" width="800" height="1200"></div><div class="info">
- <h2 id="pname" tabindex="-1" autofocus>${m.name}</h2><p class="who">${m.title}, ${m.age}</p><p class="hook">${m.hook}</p><p class="about">${m.about}</p>
+ <h2 id="pname" tabindex="-1" autofocus>${m.name}</h2><p class="who">${m.title}, ${m.age}</p><blockquote>${say(m)}${m.thinks?"<small>He'd never say it out loud</small>":""}</blockquote><p class="hook">${m.hook}</p><p class="about">${m.about}</p>
  <span class="is">${IS[m.is]}</span>
  ${m.last?'<p class="warn">Save him for last. Everybody else turns up at the end.</p>':""}
  ${link?`<a class="go" href="${encodeURI(link)}" target="_blank" rel="noopener">Play ${m.name}</a>`:""}
@@ -61,7 +63,7 @@ function web(m){ws.querySelectorAll(".tie").forEach(l=>l.classList.toggle("on",l
  $(".webtext").innerHTML=`<h3>${m.name}</h3>${ties(m)}${also(m)}`}
 web(by("maelor"));
 
-const sc=$(".secrets");SECRETS.forEach(s=>{const b=document.createElement("button");b.className="secret";b.setAttribute("aria-expanded","false");b.innerHTML=`<h3>${s.q}</h3><p class="cover">${s.w}. Tap to uncover it.</p><p class="truth">${s.a}</p>`;b.onclick=()=>b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")!=="true");sc.append(b)});
+const sc=$(".secrets");SECRETS.forEach(s=>{const b=document.createElement("button");b.className="secret";b.setAttribute("aria-expanded","false");b.innerHTML=`<svg class="clam" viewBox="0 0 120 90" aria-hidden="true"><g class="lo"><path d="M10 50c4 24 26 34 50 34s46-10 50-34z" fill="#7a5a86"/><path d="M14 52c6 18 26 26 46 26s40-8 46-26z" fill="#e8c9dc"/></g><circle class="pearl" cx="60" cy="54" r="10" fill="#fffaf0"/><circle class="pearl" cx="56" cy="50" r="3" fill="#fff"/><g class="hi"><path d="M10 50C8 24 32 8 60 8s52 16 50 42c-8 6-14-2-20 2s-14 4-20 1-14 3-20 0-14 3-20-1-14 4-20-2z" fill="#9b76a8" stroke="#e7c37a" stroke-width="2.500"/><path d="M60 10v40M44 12l-9 37M76 12l9 37M30 20L18 47M90 20l12 27" stroke="#d9b7dd" stroke-width="2" fill="none" opacity=".7"/></g></svg><span><h3>${s.q}</h3><p class="cover">${s.w}. Tap to open it.</p><p class="truth">${s.a}</p></span>`;b.onclick=()=>b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")!=="true");sc.append(b)});
 
 // The deeper you scroll, the deeper you are. At the bottom, he opens his eye.
 const gg=$(".gauge");let tick=0,quiet;
@@ -73,3 +75,11 @@ new IntersectionObserver(([x])=>{$("footer").classList.toggle("awake",x.isInters
 // the banner only runs while you can see it, and Gallows bites
 {const v=$(".series video");calm||new IntersectionObserver(([x])=>x.isIntersecting?v.play().catch(()=>{}):v.pause()).observe(v);
 const e=$(".eel");e.onclick=()=>{const o=e.getAttribute("aria-expanded")!=="true";e.setAttribute("aria-expanded",o);$(".a",e).hidden=o;$(".z",e).hidden=!o;if(o&&!calm){e.classList.remove("bite");void e.offsetWidth;e.classList.add("bite")}}}
+
+// Messages in bottles: tap one, the cork pops, and somebody's written to you
+{const B=$(".flotsam"),note=$(".note"),hue=["#58d6c6","#ff9d86","#b99cf2","#f3cf78","#7fc0ff"];let stack=[];
+const next=()=>{if(!stack.length)stack=MEN.map(m=>[Math.random(),m]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);return stack.pop()};
+hue.forEach((c,i)=>{const b=document.createElement("button");b.className="msg";b.setAttribute("aria-label","Open bottle "+(i+1));b.style.cssText=`--c:${c};--t:${(i*.7).toFixed(1)}s;--r:${[-14,9,-5,15,-10][i]}deg`;
+ b.innerHTML='<svg viewBox="0 0 60 120" aria-hidden="true"><path class="cork" d="M23 4h14v16H23z" fill="#b98552" stroke="#5c3b1c" stroke-width="2"/><path d="M22 18h16v18c0 7 14 10 14 24v44c0 7-4 11-11 11H19c-7 0-11-4-11-11V60c0-14 14-17 14-24z" fill="var(--c)" fill-opacity=".34" stroke="var(--c)" stroke-width="2.500"/><g class="scroll"><path d="M21 56h18v46H21z" fill="#fbeecb"/><path d="M18 74h24v7H18z" fill="#c2394b"/></g><path d="M15 62c-1 12-1 26 0 38" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/></svg>';
+ b.onclick=()=>{const m=next();B.querySelectorAll(".msg").forEach(x=>x.classList.toggle("pop",x===b));
+  note.innerHTML=`<p class="q">${m.quote}</p><p class="by">${m.name}${m.thinks?", in his head":""}</p><button data-man="${m.id}">Swim over to him</button>`;note.classList.remove("in");void note.offsetWidth;note.classList.add("in")};B.append(b)})}
