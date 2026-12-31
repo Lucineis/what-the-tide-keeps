@@ -272,3 +272,7 @@ dialog{background:linear-gradient(color-mix(in srgb,var(--d) 86%,transparent),va
 @media(min-width:760px){.secret:last-child:nth-child(odd){grid-column:1/-1;width:min(100%,34rem);justify-self:center}.port .say{margin-inline:-.4rem}}
 /* tapping fast is just tapping: no double-tap zoom on phones (pinching still works) */
 html,a,button,summary,label,input,[role=button]{touch-action:manipulation}
+
+
+/* === nights only: no white sections, easy on the eyes in a dark room === */
+.note{color:#fff1d2;background:radial-gradient(120% 90% at 50% 40%,#6b4a22,#4a3115 78%,#33200c)}.note .by{color:#ffc46b}
