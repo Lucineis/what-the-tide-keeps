@@ -69,3 +69,7 @@ function depth(){tick=0;const s=$("#surface").offsetTop,e=document.documentEleme
  gg.classList.toggle("on",scrollY>s-innerHeight*.5);clearTimeout(quiet);quiet=setTimeout(()=>gg.classList.remove("on"),1400);gg.textContent=t>.995?"The bottom":Math.round(t*t*2000).toLocaleString("en-US")+" fathoms down"}
 addEventListener("scroll",()=>{tick||(tick=requestAnimationFrame(depth))},{passive:true});depth();
 new IntersectionObserver(([x])=>{$("footer").classList.toggle("awake",x.isIntersecting)},{threshold:.6}).observe($(".eye"));
+
+// the banner only runs while you can see it, and Gallows bites
+{const v=$(".series video");calm||new IntersectionObserver(([x])=>x.isIntersecting?v.play().catch(()=>{}):v.pause()).observe(v);
+const e=$(".eel");e.onclick=()=>{const o=e.getAttribute("aria-expanded")!=="true";e.setAttribute("aria-expanded",o);$(".a",e).hidden=o;$(".z",e).hidden=!o;if(o&&!calm){e.classList.remove("bite");void e.offsetWidth;e.classList.add("bite")}}}
