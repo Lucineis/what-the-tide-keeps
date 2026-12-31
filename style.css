@@ -176,3 +176,6 @@ dialog::backdrop{background:#02101acc}
 .pin .d{fill:#ff8e76;stroke:#fff6e6;stroke-width:2;filter:drop-shadow(0 0 5px #02101a)}.pin:hover .halo{opacity:1}
 @media(min-width:760px){.hero .wrap{padding-top:max(16.500svh,6.5rem)}.hero h1{font-size:min(8vw,12svh,6.3rem)}}
 @media(prefers-reduced-motion:reduce){.bub{display:none}}
+
+/* the painted bottle, straight off the bar */
+.tobar>img{flex:none;width:auto;height:124px;margin:0 0 -1px;border:0;border-radius:0;box-shadow:none;background:none;filter:drop-shadow(0 3px 5px #0007);transition:transform .25s}.tobar:hover>img{transform:rotate(-5deg) translateY(-4px)}
