@@ -16,7 +16,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-man]");if(
 const dlg=$("#prof");let home=0;
 const ties=m=>`<ul class="ties">${Object.entries(m.ties).map(([k,v])=>`<li><button data-man="${k}">${by(k).name}</button><br>${v}</li>`).join("")}</ul>`;
 const also=m=>{const b=MEN.filter(o=>o.ties[m.id]&&!m.ties[o.id]);return b.length?`<p class="also">Also mixed up with ${b.map((o,i)=>`<i><button data-man="${o.id}">${o.name}</button>${i<b.length-1?",":"."}</i>`).join(" ")}</p>`:""};
-const ban=(id,n)=>`<img class="ban" src="img/banners/${id}.${calm?"jpg":"webp"}" alt="${n}" width="900" height="300">`;
+const ban=(id,n)=>`<img class="ban" src="img/banners/${id}.${calm?"jpg":"webp"}?v=2" alt="${n}" width="900" height="300">`;
 function show(){const m=by(location.hash.slice(1));if(!m){dlg.open&&dlg.close();return}
  const link=(window.BOT_LINKS||{})[m.id];const fr=(window.FRAMED||[]).includes(m.id);dlg.className=fr?"has f-"+m.id:"";
  ["--d","--m","--h"].forEach((v,i)=>dlg.style.setProperty(v,m.c[i]));

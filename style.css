@@ -316,7 +316,8 @@ dialog.has .pic{border-bottom:5px solid;border-image:linear-gradient(90deg,#9662
 /* gold frames and buttons, with a wave in every corner */
 .info.painted blockquote{background:color-mix(in srgb,var(--wall) 72%,transparent);border-radius:0;box-shadow:none;margin-inline:-.6rem;padding:.5rem .1rem;border:30px solid transparent;border-image:var(--fil) 40 fill/30px stretch}
 .info.painted blockquote::after{display:none}
-.info.painted .ban,.info.painted .five{box-sizing:border-box;padding:4px;background:var(--gilt);border-radius:0;box-shadow:0 0 0 3px #0a0a10,0 0 0 4.5px #b98335,0 12px 30px #000c;aspect-ratio:auto}
+.info.painted .ban{border-radius:0;box-shadow:0 0 0 1px #0a0a10,0 12px 30px #000c;width:calc(100% + 1.4rem);max-width:none;margin-inline:-.7rem}
+.info.painted .five{box-sizing:border-box;padding:4px;background:var(--gilt);border-radius:0;box-shadow:0 0 0 3px #0a0a10,0 0 0 4.5px #b98335,0 12px 30px #000c;aspect-ratio:auto}
 .go,.copy,.note button,.close{background:var(--gilt);color:#1b0f02;font-weight:700;border:0;border-radius:99px;text-shadow:0 1px 0 #fff3;box-shadow:inset 0 0 0 1.5px #fff0b899,0 0 0 2.5px #0a0a10,0 0 0 4px #b98335,0 6px 18px #000a}
 .close{border-radius:0 0 0 16px;box-shadow:inset 0 0 0 1.5px #fff0b899,0 4px 16px #000a}.copy{padding:.75rem 1.4rem}
 .is{border-color:#d6a048;background:#0006}
