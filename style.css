@@ -276,3 +276,5 @@ html,a,button,summary,label,input,[role=button]{touch-action:manipulation}
 
 /* === nights only: no white sections, easy on the eyes in a dark room === */
 .note{color:#fff1d2;background:radial-gradient(120% 90% at 50% 40%,#6b4a22,#4a3115 78%,#33200c)}.note .by{color:#ffc46b}
+/* show the whole picture, square or wide */
+.place img{aspect-ratio:auto;height:auto}
