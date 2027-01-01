@@ -331,3 +331,35 @@ dialog.has .pic{border-bottom:5px solid;border-image:linear-gradient(90deg,#9662
 .hall .secret[aria-expanded=true]>svg{width:120px}
 .hall .note{outline:3px solid #c8923a;outline-offset:5px}
 @media(min-width:760px){.hall{--fw:min(100vw,82rem);padding-inline:max(calc(var(--fw)*.13),calc(50% - 27rem))}:root{--fw:calc(min(62rem,100vw)*.611)}dialog.has .pic{border-bottom:0;border-right:5px solid}.info.painted{padding-inline:calc(var(--in) + .9rem)}.info.painted h2{font-size:2.9rem}.hall.f-ship{padding-inline:max(calc(var(--fw)*.17),calc(50% - 26rem))}}
+
+/* crisp painted walls for big screens, phones keep the small ones */
+@media(min-width:1000px){
+#surface{--room:url(img/room/surface-xl.webp)}
+#court{--room:url(img/room/court-xl.webp)}
+#streets{--room:url(img/room/streets-xl.webp)}
+#deep{--room:url(img/room/deep-xl.webp)}
+.f-maelor{--f1:url(img/frames/maelor-top-xl.webp);--f2:url(img/frames/maelor-mid-xl.webp);--f3:url(img/frames/maelor-bot-xl.webp)}
+.f-severin{--f1:url(img/frames/severin-top-xl.webp);--f2:url(img/frames/severin-mid-xl.webp);--f3:url(img/frames/severin-bot-xl.webp)}
+.f-cyprian{--f1:url(img/frames/cyprian-top-xl.webp);--f2:url(img/frames/cyprian-mid-xl.webp);--f3:url(img/frames/cyprian-bot-xl.webp)}
+.f-everard{--f1:url(img/frames/everard-top-xl.webp);--f2:url(img/frames/everard-mid-xl.webp);--f3:url(img/frames/everard-bot-xl.webp)}
+.f-calix{--f1:url(img/frames/calix-top-xl.webp);--f2:url(img/frames/calix-mid-xl.webp);--f3:url(img/frames/calix-bot-xl.webp)}
+.f-ajax{--f1:url(img/frames/ajax-top-xl.webp);--f2:url(img/frames/ajax-mid-xl.webp);--f3:url(img/frames/ajax-bot-xl.webp)}
+.f-idris{--f1:url(img/frames/idris-top-xl.webp);--f2:url(img/frames/idris-mid-xl.webp);--f3:url(img/frames/idris-bot-xl.webp)}
+.f-dashiell{--f1:url(img/frames/dashiell-top-xl.webp);--f2:url(img/frames/dashiell-mid-xl.webp);--f3:url(img/frames/dashiell-bot-xl.webp)}
+.f-ansel{--f1:url(img/frames/ansel-top-xl.webp);--f2:url(img/frames/ansel-mid-xl.webp);--f3:url(img/frames/ansel-bot-xl.webp)}
+.f-bram{--f1:url(img/frames/bram-top-xl.webp);--f2:url(img/frames/bram-mid-xl.webp);--f3:url(img/frames/bram-bot-xl.webp)}
+.f-cormac{--f1:url(img/frames/cormac-top-xl.webp);--f2:url(img/frames/cormac-mid-xl.webp);--f3:url(img/frames/cormac-bot-xl.webp)}
+.f-aksel{--f1:url(img/frames/aksel-top-xl.webp);--f2:url(img/frames/aksel-mid-xl.webp);--f3:url(img/frames/aksel-bot-xl.webp)}
+.f-ronan{--f1:url(img/frames/ronan-top-xl.webp);--f2:url(img/frames/ronan-mid-xl.webp);--f3:url(img/frames/ronan-bot-xl.webp)}
+.f-harlan{--f1:url(img/frames/harlan-top-xl.webp);--f2:url(img/frames/harlan-mid-xl.webp);--f3:url(img/frames/harlan-bot-xl.webp)}
+.f-lysander{--f1:url(img/frames/lysander-top-xl.webp);--f2:url(img/frames/lysander-mid-xl.webp);--f3:url(img/frames/lysander-bot-xl.webp)}
+.f-rook{--f1:url(img/frames/rook-top-xl.webp);--f2:url(img/frames/rook-mid-xl.webp);--f3:url(img/frames/rook-bot-xl.webp)}
+.f-brannock{--f1:url(img/frames/brannock-top-xl.webp);--f2:url(img/frames/brannock-mid-xl.webp);--f3:url(img/frames/brannock-bot-xl.webp)}
+.f-fergus{--f1:url(img/frames/fergus-top-xl.webp);--f2:url(img/frames/fergus-mid-xl.webp);--f3:url(img/frames/fergus-bot-xl.webp)}
+.f-osk{--f1:url(img/frames/osk-top-xl.webp);--f2:url(img/frames/osk-mid-xl.webp);--f3:url(img/frames/osk-bot-xl.webp)}
+.f-velour{--f1:url(img/frames/velour-top-xl.webp);--f2:url(img/frames/velour-mid-xl.webp);--f3:url(img/frames/velour-bot-xl.webp)}
+.f-vael{--f1:url(img/frames/vael-top-xl.webp);--f2:url(img/frames/vael-mid-xl.webp);--f3:url(img/frames/vael-bot-xl.webp)}
+.f-ship{--f1:url(img/frames/ship-top-xl.webp);--f2:url(img/frames/ship-mid-xl.webp);--f3:url(img/frames/ship-bot-xl.webp)}
+.f-royal{--f1:url(img/frames/royal-top-xl.webp);--f2:url(img/frames/royal-mid-xl.webp);--f3:url(img/frames/royal-bot-xl.webp)}
+.f-deep{--f1:url(img/frames/deep-top-xl.webp);--f2:url(img/frames/deep-mid-xl.webp);--f3:url(img/frames/deep-bot-xl.webp)}
+}
