@@ -142,3 +142,5 @@ window.SECRETS=[
 {w:"Spoils Vael",q:"Why must nobody sing the last verse?",a:"Everybody thinks that it'll wake the monster. It's a love letter. She left it for him three and a half thousand years ago, and nobody's ever let him hear it."}
 ];
 window.MOODS={funny:["Make me laugh","Start with Everard. He's pregnant, and it's your fault."],sweet:["Be sweet to me","Start with Bram. He'll put up a shelf."],drama:["Give me drama","Start with Maelor. He's where the whole story begins."],cry:["Make me cry","Start with Ansel. Bring tissues, and possibly a clock."],all:["I want all of them","You can have that. Calix's lot love each other, Aksel's lot don't, and there are five of Ajax."]};
+// men with their own painted frame in img/frames
+window.FRAMED=["maelor", "severin", "cyprian", "everard", "calix", "ajax", "idris", "dashiell", "ansel", "bram", "cormac", "aksel", "ronan", "harlan", "lysander", "rook", "brannock", "fergus", "osk", "velour", "vael"];
